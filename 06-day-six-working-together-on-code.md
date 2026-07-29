@@ -322,6 +322,11 @@ request, review, merge, pull.
 `[Manager to fill in: link to two or three good recent merge requests in the team's real
 repository that touch UI code]`
 
+**No team right now?** Read three merge requests (GitHub calls them "pull requests") in a
+named public repository instead — pick any active open-source project you use or admire, open
+its **Pull requests** tab, and find two or three that are merged and touch visible UI. The
+four questions below work identically on a public pull request.
+
 With read-only access, open one real merge request from your team and answer in your notes:
 
 1. How many files changed? How many lines added and removed?

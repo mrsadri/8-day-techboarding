@@ -281,6 +281,11 @@ the bug.
 `[Manager to fill in: link to the team's CI/CD pipeline, monitoring dashboard, and the
 channel where deploy notifications are posted]`
 
+**No team right now?** Browse a public GitHub Actions run instead: open any large active
+open-source repository on GitHub, click its **Actions** tab, and open the most recent
+workflow run. You will see the same shape — a pipeline, a pass/fail state, and a duration —
+on a real deploy pipeline you did not have to be granted access to.
+
 With read-only access or over a screen share with a developer:
 
 1. Find the pipeline for your product. Look at the last five runs. How long does one take?
@@ -358,6 +363,6 @@ Questions for the manager to ask:
 
 - [Martin Fowler on feature toggles](https://martinfowler.com/articles/feature-toggles.html) — long but the definitive piece. Read the first three sections. 20 minutes.
 - [Google SRE book: release engineering](https://sre.google/sre-book/release-engineering/) — how a very large team thinks about this. Skim. 20 minutes.
-- [Canary deployment explained](https://www.split.io/glossary/canary-deployment/) — short and concrete. 6 minutes.
+- [Canary Release](https://martinfowler.com/bliki/CanaryRelease.html) — short and concrete. 6 minutes.
 - [Atlassian: incident postmortems](https://www.atlassian.com/incident-management/postmortem) — the format and the blameless principle behind it. 12 minutes.
 - [Google SRE book: monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/) — read the section on the four golden signals only. 15 minutes.

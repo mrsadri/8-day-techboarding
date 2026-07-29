@@ -22,7 +22,11 @@ these are confirmed.
 - [ ] **Confirmation that WSL is not blocked by company IT policy.** Some corporate laptops
       disable virtualization. If it is blocked, use the Git Bash fallback described at the
       end of this chapter and tell your manager.
-- [ ] `[Manager to fill in: which internal systems she will get read-only access to, and by when]`
+- [ ] `[Manager to fill in: which internal systems they will get read-only access to, and by when]`
+      **No manager or team right now?** Skip this box. Nothing in this program requires
+      access to a private company system — every hands-on task from day 3 onward uses either
+      your own machine or a public API (GitHub's and Open-Meteo's), so you can do all eight
+      days solo with no internal access at all.
 
 ---
 
@@ -35,7 +39,7 @@ Four terms, and then you start typing.
 **In plain words.** A window where you type commands to your computer instead of clicking
 on things. Same computer, same files, different door into it.
 
-**Example.** Instead of opening Finder-equivalent windows and double-clicking through four
+**Example.** Instead of opening File Explorer windows and double-clicking through four
 folders to find a project, you type one line and you are there.
 
 **Why a designer cares.** Every developer on your team lives in this window several hours a

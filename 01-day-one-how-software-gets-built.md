@@ -176,6 +176,11 @@ context on.
 `[Manager to fill in: the name and URL of the team's ticket tracker, and one specific
 ticket to use for this exercise]`
 
+**No team right now?** Use a public issue from a large open-source project instead (for
+example, search issues on a popular GitHub repository for one labelled "bug" or "good first
+issue" that already has some discussion on it). The dissection questions below work the same
+way on a public issue as on a private ticket.
+
 ### Step 2: Dissect it
 
 Create a new file in your `dev-vocab` folder. In your terminal:

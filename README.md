@@ -107,29 +107,29 @@ Its only job is to catch a term that was memorized instead of understood.
 Each chapter ends with a `## End-of-day check-in` section containing the questions to ask.
 Use them, but hold to these rules:
 
-1. **Ask at least one question she can only answer if she actually did the hands-on task.**
-   Each day's list has one marked `(proof question)`. If she cannot answer it, the day is
-   not finished. Say so plainly and let her finish it tomorrow morning.
-2. **Make her explain in her own words.** If she recites this document back at you, ask
-   "and what would that look like on Shoraka?" A term she cannot attach to a real example
-   is a term she does not have yet.
-3. **Let her be wrong out loud.** The whole point of these two weeks is that being confused
-   in front of you is safe, so that she is not confused silently in front of engineers for
+1. **Ask at least one question they can only answer if they actually did the hands-on task.**
+   Each day's list has one marked `(proof question)`. If they cannot answer it, the day is
+   not finished. Say so plainly and let them finish it tomorrow morning.
+2. **Make them explain in their own words.** If they recite this document back at you, ask
+   "and what would that look like on our product?" A term they cannot attach to a real example
+   is a term they do not have yet.
+3. **Let them be wrong out loud.** The whole point of these two weeks is that being confused
+   in front of you is safe, so that they are not confused silently in front of engineers for
    the next two years.
-4. **Do not add scope mid-week.** If she asks about something from a later day, write it
-   down and tell her which day it lands on.
+4. **Do not add scope mid-week.** If they ask about something from a later day, write it
+   down and tell them which day it lands on.
 
 ### What you need to arrange before day 1
 
-- Admin rights on her laptop, or IT support available, so she can install WSL2
-- Confirmed time slots with the people she needs to interview. Each conversation task is 15
+- Admin rights on their laptop, or IT support available, so they can install WSL2
+- Confirmed time slots with the people they need to interview. Each conversation task is 15
   to 30 minutes. Warn them in advance that a new designer will be asking deliberately basic
   questions and that this is intentional.
 - Read-only access to whatever internal systems the flagged tasks need, or a screen-share
   session with someone who has that access
-- Every `[Manager to fill in: ...]` marker in these files filled in before she opens the file
+- Every `[Manager to fill in: ...]` marker in these files filled in before they open the file
 
-### The people she will need
+### The people they will need
 
 | Day | Who | Topic | Time |
 |-----|-----|-------|------|
@@ -146,9 +146,9 @@ Use them, but hold to these rules:
 
 ## After the program
 
-Day 8 ends with a personal glossary and an end-to-end narrative in her own words. Two good
+Day 8 ends with a personal glossary and an end-to-end narrative in their own words. Two good
 next steps:
 
-- Sit in on one full sprint cycle and mark every term she now recognizes
+- Sit in on one full sprint cycle and mark every term they now recognize
 - Take the vocabulary into design work: writing acceptance criteria, reading API responses
   when speccing empty states, and knowing which states exist because the system can fail

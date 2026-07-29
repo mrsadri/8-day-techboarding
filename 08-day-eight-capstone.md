@@ -163,25 +163,25 @@ After presenting, ask:
 
 This is the presentation itself. Guidance for the manager:
 
-**What you are assessing.** Not whether she memorized 110 terms. Whether she can hold a
+**What you are assessing.** Not whether they memorized 110 terms. Whether they can hold a
 technical conversation without bluffing. Those are different things, and the second one is
 what you hired for.
 
 **Signals it worked:**
 
-- She uses terms without stopping to define them for herself
-- She corrects herself mid-sentence when she reaches for the wrong one
-- Her four leverage points are specific and real, not generic
-- She says "I do not know" cleanly at least once
+- They use terms without stopping to define them for themselves
+- They correct themselves mid-sentence when they reach for the wrong one
+- Their four leverage points are specific and real, not generic
+- They say "I do not know" cleanly at least once
 - The forward list is honest and specific
 
 **Signals to act on:**
 
 - The narrative is a list of definitions with a story stapled on
-- She cannot answer a question that departs from her prepared path
+- They cannot answer a question that departs from their prepared path
 - The leverage points are things any designer would say without this program
-- The confusion list is empty, which almost always means she has not noticed the collisions
-  yet rather than that she has resolved them
+- The confusion list is empty, which almost always means they have not noticed the collisions
+  yet rather than that they have resolved them
 
 **Questions worth asking after the presentation:**
 
@@ -193,10 +193,10 @@ what you hired for.
 4. Where in this whole process are we, as a design team, currently absent, and what would it
    take to be there?
 
-**Close by agreeing on two or three concrete things** she will now do differently in her real
-work. Suggestions, if you want a starting point: writing acceptance criteria for her own
-designs, being added as a reviewer on design system merge requests, checking DevTools before
-speccing a data-heavy screen, and proposing feature flags for risky changes.
+**Close by agreeing on two or three concrete things** they will now do differently in their
+real work. Suggestions, if you want a starting point: writing acceptance criteria for their
+own designs, being added as a reviewer on design system merge requests, checking DevTools
+before speccing a data-heavy screen, and proposing feature flags for risky changes.
 
 ## By now you should be able to
 

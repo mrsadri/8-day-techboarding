@@ -296,8 +296,8 @@ Now explore:
 3. Look at the bottom right of the response pane: the status code, the time in milliseconds,
    and the size. **That time is latency, measured.** Send the same request five times and
    write down the range.
-4. Now break it deliberately: change `daily` to `dailyy` and send. Read the error response
-   and the status code.
+4. Now break it deliberately: change `temperature_2m_max` to `temperature_2m_maxx` and send.
+   Read the error response and the status code.
 
 **Write in your notes:**
 
@@ -352,6 +352,11 @@ Bring your list from step 4.
 
 `[Manager to fill in: link to the team's API documentation, if it exists]`
 
+**No team right now?** Read the [Open-Meteo API docs](https://open-meteo.com/en/docs) as if
+they were your team's — you already sent requests to this API in the hands-on task today, so
+its documentation is a real answer to "where can I see our API documentation?", not a
+substitute one.
+
 ## Written exercise
 
 **Time: 30 minutes.**
@@ -404,7 +409,7 @@ Questions for the manager to ask:
 - [MDN: an overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview) — the foundation, well written. 20 minutes.
 - [MDN: HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — reference for your table. 15 minutes.
 - [MDN: working with JSON](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON) — read the first two sections only. 15 minutes.
-- [What is an API, in plain English](https://www.freecodecamp.org/news/what-is-an-api-in-english-please-b880104c2d5/) — a good analogy-led explanation to compare against your own. 10 minutes.
+- [What is an API?](https://aws.amazon.com/what-is/api/) — a good analogy-led explanation to compare against your own. 10 minutes.
 - [Open-Meteo API docs](https://open-meteo.com/en/docs) — the free, no-key API from step 3. Change parameters and watch the response change. 15 minutes.
 - [Chrome DevTools: inspect network activity](https://developer.chrome.com/docs/devtools/network/) — the official guide to step 4. 20 minutes.
 - [Sam Newman on the BFF pattern](https://samnewman.io/patterns/architectural/bff/) — short, from the person who named it. 10 minutes.

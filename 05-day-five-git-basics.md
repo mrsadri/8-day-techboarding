@@ -456,4 +456,4 @@ Questions for the manager to ask:
 - [Learn Git Branching](https://learngitbranching.js.org/) — an interactive visual game. Do the first four levels of the "Introduction Sequence". The animation of branching will do more for your intuition than any text. 30 minutes, genuinely worth it.
 - [Oh Shit, Git!?!](https://ohshitgit.com/) — short recipes for getting out of common messes. Bookmark it now; you will need it eventually. 10 minutes.
 - [How to write a Git commit message](https://cbea.ms/git-commit/) — the standard reference on the craft of commit messages. 15 minutes.
-- [GitHub: creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-secure/managing-your-personal-access-tokens) — the authoritative version of step 7. 8 minutes.
+- [GitHub: creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) — the authoritative version of step 7. 8 minutes.

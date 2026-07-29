@@ -42,8 +42,8 @@ names of things is a genuine superpower in design reviews.
 **In plain words.** The shared folder that holds all of a project's source code, plus its
 full history. Day 5 covers this properly.
 
-**Example.** `shoraka-frontend` is a repository. Every developer has a copy; there is one
-shared copy everyone syncs with.
+**Example.** `partner-portal-frontend` is a repository. Every developer has a copy; there is
+one shared copy everyone syncs with.
 
 **Why a designer cares.** "It is in the repo" means it exists in the codebase. Today you
 only need to know the word points at a place.
@@ -357,6 +357,10 @@ Write the environment names and URLs into a permanent note. You will use them co
 `[Manager to fill in: the team's environment names and URLs, if they are stable enough to
 write down here]`
 
+**No team right now?** This one has no public equivalent worth faking — a stranger's
+environment URLs would teach you nothing. Treat this box as optional and move on to the
+written exercise; you already have the concept from the terminal steps above.
+
 ## Written exercise
 
 **Time: 30 minutes.**
@@ -404,8 +408,8 @@ Questions for the manager to ask:
 
 ## Resources
 
-- [MDN: what is a web server](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server) — the ground under everything today. 10 minutes.
-- [Vite: why bundle for production](https://vitejs.dev/guide/why.html) — the reasoning behind step 6, from the tool you just used. 12 minutes.
+- [MDN: what is a web server](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server) — the ground under everything today. 10 minutes.
+- [Vite: why bundle for production](https://vite.dev/guide/why.html) — the reasoning behind step 6, from the tool you just used. 12 minutes.
 - [Semantic versioning, official spec](https://semver.org/) — read only the summary at the top. 5 minutes.
 - [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — the convention behind good changelogs, and a template you could apply to a design system. 10 minutes.
 - [npm: about packages](https://docs.npmjs.com/about-packages-and-modules) — what you were actually downloading. 15 minutes.

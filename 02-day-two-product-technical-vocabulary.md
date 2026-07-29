@@ -41,6 +41,22 @@ underneath is the marketplace's.
 It means your design system cannot hardcode a single brand. Every color, logo, font, and
 piece of copy has to be swappable, which is exactly why design tokens and theming exist.
 
+### `design token`
+
+**In plain words.** A named, reusable value — a color, a spacing amount, a font size — stored
+once and referenced everywhere, instead of hardcoded in each place it is used. Changing the
+token changes every place that uses it.
+
+**Example.** `color-brand-primary` is a token. Today it might resolve to a specific blue for
+one white-label partner and a specific green for another; the component code never hardcodes
+either color, it just asks for `color-brand-primary`.
+
+**Why a designer cares.** Design tokens are what make white-labeling and theming possible at
+all. Without them, "swap the brand colors" means hunting down every hardcoded value in the
+codebase by hand. **Do not confuse this with the `token` you will meet on day 7** — that one
+means a piece of data proving who you are (an auth token). Same word, two unrelated meanings:
+this one is a design value, day 7's is a credential.
+
 ### `multi-tenant`
 
 **In plain words.** One running copy of the software serving many separate customers, with
