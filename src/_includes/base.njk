@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or site.title }}{% if title %} — {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23B5651D%22/><path d=%22M20 78 V52 A30 30 0 0 1 80 52 V78%22 fill=%22none%22 stroke=%22%23F4D793%22 stroke-width=%229%22/></svg>">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brick-band brick-band--top" aria-hidden="true"></div>
+    <nav class="nav-bar">
+      <a class="brand" href="{{ '/' | url }}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <path d="M8 54 V32 A24 24 0 0 1 56 32 V54" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">{{ site.title }}</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-panel">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <div class="nav-links" id="nav-panel">
+        <a href="{{ '/#days' | url }}">Days</a>
+        <a href="{{ '/glossary/' | url }}">Glossary</a>
+        <a href="{{ '/resources/' | url }}">Resources</a>
+        <a href="{{ '/managers/' | url }}">For managers</a>
+        <a href="{{ '/about/' | url }}">About</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="brick-band" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p>
+        <strong>{{ site.title }}</strong> — {{ site.tagline }}.
+        A public curriculum; the source Markdown is
+        <a href="{{ site.repo }}">on GitHub</a>.
+      </p>
+      <p class="footer-links">
+        <a href="{{ '/about/' | url }}">About &amp; contributing</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ '/managers/' | url }}">For managers</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ site.repo }}/issues">Report an issue</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | url }}"></script>
+</body>
+</html>

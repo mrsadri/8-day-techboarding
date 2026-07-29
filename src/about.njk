@@ -1,0 +1,67 @@
+---
+layout: base.njk
+title: About & contributing
+description: "What this project is, where the examples come from, and how to fix a typo or a dead link."
+permalink: "/about/index.html"
+---
+<div class="section-block">
+  <div class="prose-narrow">
+    <p class="eyebrow">About this project</p>
+    <h1>About &amp; contributing</h1>
+
+    <h2>What this is</h2>
+    <p>
+      {{ site.title }} is a free, open-source curriculum that takes a product designer,
+      researcher, PM, or analyst with no technical background to genuinely understanding the
+      words engineers use — in standups, tickets, and code review. It is not a coding course.
+      The source is plain Markdown, generated into this site at build time so the glossary,
+      the resource list, and the navigation can never quietly drift out of sync with the
+      chapters, the way a hand-maintained index eventually does.
+    </p>
+
+    <h2>One running example, on purpose</h2>
+    <p>
+      Every worked example in the program comes from a single scenario: an insurance
+      partner portal, white-labeled to multiple agencies. That is deliberate, not an
+      oversight — a consistent domain is a teaching asset, because the vocabulary
+      accumulates against one mental model instead of restarting with a new scenario on
+      every page.
+    </p>
+
+    <h2>Why the conversations and check-ins stay real</h2>
+    <p>
+      Nothing on this site grades an open-ended answer, simulates a colleague, or auto-scores
+      a proof question. That is a deliberate limit, not a missing feature: self-report is not
+      evidence, and the program's actual value is partly social — the seven real conversations
+      with colleagues, and the manager check-ins, are where the vocabulary gets tested against
+      a real product instead of a script. A chatbot standing in for a colleague would remove
+      the one exercise in the program that builds a working relationship, which is itself part
+      of the point.
+    </p>
+
+    <h2>Storage and privacy</h2>
+    <p>
+      This site has no backend, no accounts, and no analytics. It does not currently store
+      any progress in your browser — this first version is the readable curriculum itself:
+      every chapter, the generated glossary, and the resource index. Progress tracking, in
+      local storage only, is planned as a later addition and will be announced here when it
+      ships.
+    </p>
+
+    <h2>Contributing</h2>
+    <p>
+      Found a dead link, a wrong instruction, or a typo? The fastest path is
+      <a href="{{ site.repo }}/issues/new">opening an issue</a>. If you'd rather fix it
+      yourself, every chapter is a plain <code>.md</code> file at the root of
+      <a href="{{ site.repo }}">the repository</a> — GitHub's own web editor is enough to
+      propose a fix, no local toolchain required.
+    </p>
+
+    <h2>Licence</h2>
+    <p>
+      A licence has not been finalized yet for this project. Until it is, please treat the
+      curriculum text and site code as "all rights reserved" and open an issue if you'd like
+      to reuse either.
+    </p>
+  </div>
+</div>

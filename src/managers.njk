@@ -1,0 +1,70 @@
+---
+layout: base.njk
+title: For managers
+description: "Guidance for the manager running this program with a designer, PM, researcher, or analyst on their team."
+permalink: "/managers/index.html"
+---
+<div class="section-block">
+  <div class="prose-narrow">
+    <p class="eyebrow">A page you can send</p>
+    <h1>For managers</h1>
+    <p>
+      This page is written to you directly, so you can hand it to whoever is running this
+      program and not to the person doing it. Send them <a href="{{ '/' | url }}">the main
+      page</a> instead.
+    </p>
+
+    <h2>The check-in</h2>
+    <p>
+      You hold a <strong>15 to 20 minute check-in at the end of every day</strong>. It is not
+      a status report. Its only job is to catch a term that was memorized instead of
+      understood. Each day's page has an <strong>End-of-day check-in</strong> section with
+      the questions to ask. Four rules:
+    </p>
+    <ol>
+      <li><strong>Ask the proof question.</strong> Each day has one question they can only answer if they actually did the hands-on task. If they cannot answer it, the day is not finished — say so plainly and let them finish it tomorrow.</li>
+      <li><strong>Make them explain in their own words.</strong> If they recite the page back at you, ask "and what would that look like on our product?"</li>
+      <li><strong>Let them be wrong out loud.</strong> The point of these two weeks is that being confused in front of you is safe, so they are not confused silently in front of engineers later.</li>
+      <li><strong>Do not add scope mid-week.</strong> If something from a later day comes up, write it down and say which day it lands on.</li>
+    </ol>
+
+    <h2>Before day 1</h2>
+    <ul>
+      <li>Admin rights on their laptop, or IT support available, so they can install WSL2</li>
+      <li>Confirmed time slots with the people they'll interview — each conversation task is 15 to 30 minutes. Warn colleagues in advance that deliberately basic questions are coming and that this is intentional.</li>
+      <li>Read-only access to whatever internal systems the flagged tasks need, or a screen-share session with someone who has it</li>
+      <li>Every <code>[Manager to fill in: ...]</code> marker in the chapters filled in — each one also has a public fallback written in, so a missing answer never fully blocks a step</li>
+    </ul>
+
+    <h2>The people they will need</h2>
+    <table class="managers-table">
+      <thead><tr><th>Day</th><th>Who</th><th>Topic</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>PM</td><td>How a ticket comes to exist</td><td>20 min</td></tr>
+        <tr><td>2</td><td>Manager or tech lead</td><td>White-label and tech debt in this product</td><td>25 min</td></tr>
+        <tr><td>3</td><td>Frontend developer</td><td>What happens between "code is written" and "I can click it"</td><td>20 min</td></tr>
+        <tr><td>4</td><td>Tech lead or DevOps</td><td>A real release and a real rollback</td><td>30 min</td></tr>
+        <tr><td>5</td><td>Any developer</td><td>Watch them commit and push something real</td><td>20 min</td></tr>
+        <tr><td>6</td><td>Frontend developer</td><td>Walk through a real merge request together</td><td>30 min</td></tr>
+        <tr><td>7</td><td>Backend developer</td><td>One real endpoint, end to end</td><td>30 min</td></tr>
+        <tr><td>8</td><td>You (plus optional guests)</td><td>Capstone presentation</td><td>45 min</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Day 8: what "genuinely done" looks like</h2>
+    <p>
+      You are assessing whether they can hold a technical conversation without bluffing, not
+      whether they memorized ~110 terms. Good signals: they use terms without stopping to
+      define them, they correct themselves mid-sentence, their leverage points are specific
+      to your product, and they say "I do not know" cleanly at least once. A warning sign,
+      not a good one: an empty confusion list — it almost always means they haven't noticed
+      the collisions yet, not that they've resolved them.
+    </p>
+
+    <h2>After the program</h2>
+    <ul>
+      <li>Sit in on one full sprint cycle and mark every term they now recognize</li>
+      <li>Bring the vocabulary into real design work: writing acceptance criteria, reading API responses when speccing empty states, knowing which states exist because the system can fail</li>
+    </ul>
+  </div>
+</div>

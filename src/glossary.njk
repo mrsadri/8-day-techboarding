@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: Glossary
+description: "Every term taught across the 8-day program, generated from the curriculum itself so it never drifts out of date."
+permalink: "/glossary/index.html"
+---
+<div class="section-block">
+  <div class="prose-narrow">
+    <p class="eyebrow">Generated from the curriculum</p>
+    <h1>Glossary</h1>
+    <p>
+      {{ terms.length }} terms across setup and all eight days. This list is built directly
+      from the chapter Markdown at build time — nothing here is hand-maintained, so it
+      cannot silently go stale the way a hand-written index can.
+    </p>
+    <p class="glossary-search-note">
+      Use your browser's find-on-page (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>F</kbd>) to search.
+      Terms with more than one definition show every chapter that defines them.
+    </p>
+  </div>
+</div>
+
+<div class="section-block">
+  <div class="glossary-list">
+    {% for term in terms %}
+    <article class="glossary-entry" id="term-{{ term.slug }}">
+      <h2>
+        <code>{{ term.display }}</code>
+        {% for sense in term.senses %}
+        <a class="day-chip" href="{{ sense.chapterSlug | url }}/#{{ sense.sectionId }}">
+          {% if sense.day == 0 %}setup{% else %}day {{ sense.day }}{% endif %}
+        </a>
+        {% endfor %}
+      </h2>
+      {% for sense in term.senses %}
+      <div class="glossary-sense">
+        {% if term.senses.length > 1 %}
+        <p class="glossary-sense-label">
+          As used on {% if sense.day == 0 %}setup{% else %}day {{ sense.day }}{% endif %}{% if sense.note %} <span class="term-note">({{ sense.note }})</span>{% endif %}:
+        </p>
+        {% elif sense.note %}
+        <p class="glossary-sense-label"><span class="term-note">{{ sense.note }}</span></p>
+        {% endif %}
+        {{ sense.bodyHtml | safe }}
+      </div>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+</div>

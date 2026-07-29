@@ -1,0 +1,20 @@
+---
+pagination:
+  data: chapters
+  size: 1
+  alias: chapter
+permalink: "/{{ chapter.sourceSlug }}/index.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={{ chapter.slug | url }}/">
+<link rel="canonical" href="{{ chapter.slug | url }}/">
+<title>Redirecting…</title>
+</head>
+<body>
+<p>This page moved. Continue to <a href="{{ chapter.slug | url }}/">{{ chapter.title }}</a>.</p>
+</body>
+</html>

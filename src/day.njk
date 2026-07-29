@@ -1,0 +1,93 @@
+---
+pagination:
+  data: chapters
+  size: 1
+  alias: chapter
+permalink: "{{ chapter.slug }}/index.html"
+layout: base.njk
+eleventyComputed:
+  title: "{{ chapter.title }}"
+  description: "Day {{ chapter.day }} of Speaking Engineering: {{ chapter.title }}."
+---
+{% set prevChapter = chapters | findChapter(chapter.day - 1) %}
+{% set nextChapter = chapters | findChapter(chapter.day + 1) %}
+{% set dependsOn = dependencies[chapter.day] %}
+
+<div class="chapter-page">
+  <div class="chapter-shell">
+    <aside class="day-rail" aria-label="Sections in this chapter">
+      <div class="day-rail-inner">
+        <p class="day-rail-label">
+          {% if chapter.kind == 'setup' %}Setup{% else %}Day {{ chapter.day }}{% endif %}
+        </p>
+        <ol>
+          {% for section in chapter.sections %}
+          <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </aside>
+
+    <article class="chapter-content">
+      <p class="eyebrow">
+        {% if chapter.kind == 'setup' %}Before day 1{% else %}Day {{ chapter.day }} of 8{% endif %}
+      </p>
+      <h1>{{ chapter.title }}</h1>
+      {% if dependsOn %}
+      <p class="depends-on"><strong>Before this:</strong> {{ dependsOn }}</p>
+      {% endif %}
+
+      {% for section in chapter.sections %}
+      <section id="{{ section.id }}" class="chapter-section">
+        <h2>{{ section.title }}</h2>
+        {{ section.html | safe }}
+
+        {% if section.terms.length %}
+        <div class="term-grid">
+          {% for term in section.terms %}
+          <div class="term-card" id="term-{{ term.slug }}">
+            <h3>
+              <code>{{ term.display }}</code>
+              {% if term.note %}<span class="term-note">{{ term.note }}</span>{% endif %}
+            </h3>
+            {{ term.bodyHtml | safe }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if section.id == "by-now-you-should-be-able-to" and chapter.checklist.length %}
+        <ul class="checklist">
+          {% for item in chapter.checklist %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if section.id == "resources" and chapter.resources.length %}
+        <ul class="resource-list">
+          {% for r in chapter.resources %}
+          <li><a href="{{ r.url }}">{{ r.text }}</a>{% if r.note %} — {{ r.note }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+      {% endfor %}
+
+      <nav class="chapter-pager">
+        {% if prevChapter %}
+        <a class="chapter-pager-link chapter-pager-link--prev" href="{{ prevChapter.slug | url }}/">
+          <span class="chapter-pager-label">Previous</span>
+          <span>{{ prevChapter.title }}</span>
+        </a>
+        {% else %}<span></span>{% endif %}
+        {% if nextChapter %}
+        <a class="chapter-pager-link chapter-pager-link--next" href="{{ nextChapter.slug | url }}/">
+          <span class="chapter-pager-label">Next</span>
+          <span>{{ nextChapter.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+    </article>
+  </div>
+</div>

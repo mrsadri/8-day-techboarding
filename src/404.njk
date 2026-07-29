@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Page not found
+permalink: "/404.html"
+eleventyExcludeFromCollections: true
+---
+<div class="section-block">
+  <div class="prose-narrow" style="text-align:center; padding: 3rem 0;">
+    <div class="hero-arch hero-arch--small" aria-hidden="true"></div>
+    <h1>Page not found</h1>
+    <p>That page doesn't exist, or moved. Try the days list, or the glossary.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="button button--primary" href="{{ '/' | url }}">Go home</a>
+      <a class="button button--ghost" href="{{ '/glossary/' | url }}">Glossary</a>
+    </div>
+  </div>
+</div>

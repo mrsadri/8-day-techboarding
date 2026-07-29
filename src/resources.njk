@@ -1,0 +1,28 @@
+---
+layout: base.njk
+title: Resources
+description: "All external reading and reference links used across the 8-day program, grouped by day."
+permalink: "/resources/index.html"
+---
+<div class="section-block">
+  <div class="prose-narrow">
+    <p class="eyebrow">Generated from the curriculum</p>
+    <h1>Resources</h1>
+    <p>Pulled from every chapter's own <code>## Resources</code> section, grouped in reading order.</p>
+  </div>
+</div>
+
+<div class="section-block">
+  <div class="prose-narrow">
+    {% for group in resources %}
+    <h2 class="resources-day-heading">
+      <a href="{{ group.chapterSlug | url }}/">{{ group.chapterTitle }}</a>
+    </h2>
+    <ul class="resource-list">
+      {% for item in group.items %}
+      <li><a href="{{ item.url }}">{{ item.text }}</a>{% if item.note %} — {{ item.note }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</div>

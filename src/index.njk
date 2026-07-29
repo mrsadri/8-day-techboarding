@@ -1,0 +1,90 @@
+---
+layout: base.njk
+title: null
+description: "A practical, hands-on 8-day program that takes a designer with no technical background to genuinely understanding what engineers mean — in meetings, tickets, and code reviews."
+---
+<div class="hero">
+  <div class="hero-arch" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">A free, open-source curriculum</p>
+    <h1>{{ site.title }}</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+    <p class="hero-lede">
+      You will not learn to build software. You will learn the words engineers use, what
+      they actually mean, and where each one sits in the process that turns an idea into
+      something a customer uses.
+    </p>
+    <div class="hero-actions">
+      <a class="button button--primary" href="{{ '/setup/' | url }}">Start with setup →</a>
+      <a class="button button--ghost" href="{{ '/glossary/' | url }}">Browse the glossary</a>
+    </div>
+  </div>
+</div>
+
+<section class="section-block">
+  <div class="prose-narrow">
+    <h2>Who this is for</h2>
+    <p>Someone who:</p>
+    <ul>
+      <li>works on a product team as a designer, PM, researcher, or analyst</li>
+      <li>has never opened a terminal</li>
+      <li>has no computer-science background</li>
+      <li>keeps hearing words like <em>staging</em>, <em>rollback</em>, <em>merge request</em>, <em>endpoint</em>, and <em>white-label</em> without knowing what they mean</li>
+    </ul>
+    <p>
+      This program is strongest for someone with a manager and a team: seven of the eight
+      days ask you to have a short real conversation with a real colleague, and every day
+      ends with a manager check-in. It is still fully usable alone — every step that
+      normally needs a teammate has a public fallback built in — but going it solo means
+      skipping the highest-value part of some days. Read
+      <a href="{{ '/managers/' | url }}">the manager's guide</a> if you have one to send it to.
+    </p>
+  </div>
+</section>
+
+<section class="section-block section-block--tinted" id="days">
+  <div class="prose-narrow">
+    <h2>The eight days</h2>
+    <p>Roughly four hours per day. Each day only uses words an earlier day already defined — do the setup chapter first, then go in order.</p>
+  </div>
+  <ol class="day-list">
+    <li class="day-list-item day-list-item--setup">
+      <a href="{{ '/setup/' | url }}">
+        <span class="day-list-badge">Setup</span>
+        <span class="day-list-title">Getting Your Machine Ready</span>
+        <span class="day-list-meta">2–3 hours, before day 1</span>
+      </a>
+    </li>
+    {% for chapter in chapters %}
+    {% if chapter.kind == 'day' %}
+    <li class="day-list-item">
+      <a href="{{ chapter.slug | url }}/">
+        <span class="day-list-badge">Day {{ chapter.day }}</span>
+        <span class="day-list-title">{{ chapter.title | replace("Day " + chapter.day + ": ", "") }}</span>
+        <span class="day-list-meta">{{ chapter.terms.length }} terms</span>
+      </a>
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="section-block">
+  <div class="prose-narrow">
+    <h2>What makes this different</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Do, not just read</h3>
+        <p>Every day pairs a real hands-on task with a real conversation with a colleague. The vocabulary attaches to something you actually did.</p>
+      </div>
+      <div class="feature-card">
+        <h3>One running example</h3>
+        <p>Every example in the program comes from a single insurance partner portal, so the vocabulary accumulates against one mental model instead of a new scenario every page.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Nothing is graded by a robot</h3>
+        <p>The proof questions, the conversations, and the manager check-ins stay real on purpose. Self-report is not evidence — see <a href="{{ '/about/' | url }}">why</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
