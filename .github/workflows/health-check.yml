@@ -1,0 +1,51 @@
+name: Endpoint health check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, Monday 06:00 UTC — see PLAN.md 5.4/7.3
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run endpoint checks
+        id: check
+        run: node lib/check-endpoints.js
+        continue-on-error: true
+      - name: Open an issue on failure
+        if: steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Sandbox endpoint check failed";
+            const { data: existing } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "endpoint-health",
+            });
+            if (existing.some(i => i.title === title)) return;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              labels: ["endpoint-health"],
+              body:
+                "The weekly endpoint health check failed. This means either GitHub's or " +
+                "Open-Meteo's API changed in a way that breaks the day 7 API sandbox or the " +
+                "corrected day 7 hands-on task (PLAN.md 5.4, F-01). See the failed run for " +
+                "details:\n\n" + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo +
+                "/actions/runs/" + context.runId,
+            });
+      - name: Fail the job if checks failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

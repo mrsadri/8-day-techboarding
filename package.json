@@ -7,10 +7,13 @@
     "start": "eleventy --serve",
     "build": "eleventy",
     "check-links": "node lib/check-links.js",
-    "check-anchors": "node lib/check-anchors.js"
+    "check-anchors": "node lib/check-anchors.js",
+    "check-endpoints": "node lib/check-endpoints.js",
+    "test": "node --test test/*.test.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
+    "jsdom": "^25.0.0",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0"
   }

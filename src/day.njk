@@ -93,6 +93,46 @@ eleventyComputed:
 
         {{ section.html | safe }}
 
+        {% if section.id == "part-3-the-six-commands-you-actually-need" and chapter.slug == "/setup" %}
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">Try it here first — no install required</p>
+          <se-terminal data-seed="setup"></se-terminal>
+        </div>
+        {% elif section.id == "hands-on-task" and chapter.slug == "/day/5" %}
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">Rehearsal space — a simulated terminal, not your real one</p>
+          <se-terminal data-seed="day5"></se-terminal>
+          <p class="sandbox-note">
+            This is a rehearsal, not the exercise. The proof question for today asks for a
+            link to a <strong>real</strong> GitHub repository — this sandbox can't produce
+            one. Do the steps above for real once you're comfortable here.
+          </p>
+        </div>
+        {% elif section.id == "hands-on-task" and chapter.slug == "/day/6" %}
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">Rehearsal space — cause the conflict as many times as you want</p>
+          <se-terminal data-seed="day6"></se-terminal>
+          <p class="sandbox-note">
+            The pull request half (steps 1, 2, 5, and 6) stays on real github.com — this
+            sandbox only rehearses the local git half of steps 3 and 4.
+          </p>
+        </div>
+        {% endif %}
+
+        {% if section.id == "hands-on-task" and chapter.slug == "/day/4" %}
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">A feature flag you can actually flip</p>
+          <se-code-editor data-exercise="day4-flag"></se-code-editor>
+        </div>
+        {% endif %}
+
+        {% if section.id == "hands-on-task" and chapter.slug == "/day/7" %}
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">Send a real request — right here, no Postman install needed</p>
+          <se-api-sandbox></se-api-sandbox>
+        </div>
+        {% endif %}
+
         {% if section.terms.length %}
         <div class="term-grid">
           {% for term in section.terms %}
@@ -105,6 +145,13 @@ eleventyComputed:
             {{ term.bodyHtml | safe }}
           </div>
           {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if section.id == "terms-introduced-today" and chapter.slug == "/day/7" %}
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">Try reading this response yourself</p>
+          <se-code-editor data-exercise="day7-json"></se-code-editor>
         </div>
         {% endif %}
 

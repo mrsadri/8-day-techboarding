@@ -225,7 +225,7 @@ module.exports = [
     chapterSlug: "/day/6",
     sectionId: "written-exercise",
     type: "categorize",
-    citation: { file: "06-day-six-working-together-on-code.md", lineStart: 362, lineEnd: 367, anchorText: "revert versus rollback" },
+    citation: { file: "06-day-six-working-together-on-code.md", lineStart: 364, lineEnd: 369, anchorText: "revert versus rollback" },
     prompt: "Which term fits?",
     categories: ["pull", "pull request", "merge", "merge request", "revert", "rollback"],
     items: [
@@ -254,7 +254,7 @@ module.exports = [
     chapterSlug: "/day/6",
     sectionId: "terms-introduced-today",
     type: "open",
-    citation: { file: "06-day-six-working-together-on-code.md", lineStart: 144, lineEnd: 152, anchorText: "A red cross means it cannot merge" },
+    citation: { file: "06-day-six-working-together-on-code.md", lineStart: 147, lineEnd: 155, anchorText: "A red cross means it cannot merge" },
     prompt: "A pull request shows 4 green checks and 1 red. Can it merge? Why?",
     modelAnswer:
       "No. A red CI check means it cannot merge no matter how good the code looks — the red cross blocks it regardless of how many other checks passed.",

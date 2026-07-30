@@ -96,18 +96,21 @@ just also change X while you are in there?" is more expensive than it sounds.
 **In plain words.** The `<<<<<<<`, `=======`, and `>>>>>>>` lines git inserts into a
 conflicted file to show you both versions.
 
-**Example.**
+**Example.** This is what you'll see if you're on `feature/new-heading` and run
+`git merge main`:
 ```
 <<<<<<< HEAD
-<h1>Hi again</h1>
-=======
 <h1>Welcome back</h1>
->>>>>>> feature/new-heading
+=======
+<h1>Hi again</h1>
+>>>>>>> main
 ```
 
 **Why a designer cares.** Once you have seen these once, the phrase "I am dealing with
-conflicts" stops being mysterious. Also: if you ever see these characters in a live product,
-someone shipped a conflict unresolved, which does happen.
+conflicts" stops being mysterious. The labels always name "where you are" and "what you are
+pulling in" — `HEAD` is your current branch, and the name after `>>>>>>>` is whatever you
+just told git to merge in. Also: if you ever see these characters in a live product, someone
+shipped a conflict unresolved, which does happen.
 
 ### `resolve`
 
