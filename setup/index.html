@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup: Getting Your Machine Ready — Speaking Engineering</title>
+  <meta name="description" content="Day 0 of Speaking Engineering: Setup: Getting Your Machine Ready.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23B5651D%22/><path d=%22M20 78 V52 A30 30 0 0 1 80 52 V78%22 fill=%22none%22 stroke=%22%23F4D793%22 stroke-width=%229%22/></svg>">
+  <link rel="stylesheet" href="/8-day-techboarding/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brick-band brick-band--top" aria-hidden="true"></div>
+    <nav class="nav-bar">
+      <a class="brand" href="/8-day-techboarding/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <path d="M8 54 V32 A24 24 0 0 1 56 32 V54" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Speaking Engineering</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-panel">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <div class="nav-links" id="nav-panel">
+        <a href="/8-day-techboarding/#days">Days</a>
+        <a href="/8-day-techboarding/glossary/">Glossary</a>
+        <a href="/8-day-techboarding/confusables/">Confusable pairs</a>
+        <a href="/8-day-techboarding/resources/">Resources</a>
+        <a href="/8-day-techboarding/progress/">Progress</a>
+        <a href="/8-day-techboarding/managers/">For managers</a>
+        <a href="/8-day-techboarding/about/">About</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="se-banner" class="se-banner-slot"></div>
+
+  <main id="main">
+    
+
+
+
+<div class="chapter-page">
+  <div class="chapter-shell">
+    <aside class="day-rail" aria-label="Sections in this chapter">
+      <div class="day-rail-inner">
+        <p class="day-rail-label">
+          Setup
+        </p>
+        <ol>
+          
+          <li><a href="#what-your-manager-must-arrange-first">What your manager must arrange first</a></li>
+          
+          <li><a href="#part-1-words-you-need-before-you-can-start">Part 1: Words you need before you can start</a></li>
+          
+          <li><a href="#part-2-turning-your-windows-terminal-into-a-standard-linux-terminal">Part 2: Turning your Windows terminal into a standard Linux terminal</a></li>
+          
+          <li><a href="#part-3-the-six-commands-you-actually-need">Part 3: The six commands you actually need</a></li>
+          
+          <li><a href="#part-4-accounts-and-tools">Part 4: Accounts and tools</a></li>
+          
+          <li><a href="#setup">Setup</a></li>
+          
+          <li><a href="#if-wsl-is-blocked-by-it-the-git-bash-fallback">If WSL is blocked by IT: the Git Bash fallback</a></li>
+          
+          <li><a href="#common-mistakes">Common mistakes</a></li>
+          
+          <li><a href="#by-now-you-should-be-able-to">By now you should be able to</a></li>
+          
+          <li><a href="#resources">Resources</a></li>
+          
+        </ol>
+      </div>
+    </aside>
+
+    <article class="chapter-content">
+      <p class="eyebrow">
+        Before day 1
+      </p>
+      <h1>Setup: Getting Your Machine Ready</h1>
+      
+
+      <div class="chapter-task-bar">
+        <label class="task-check">
+          <input type="checkbox" data-task-key="/setup::read">
+          <span>I've read this chapter</span>
+        </label>
+        
+        <label class="task-check">
+          <input type="checkbox" data-task-key="/setup::handson">
+          <span>Terminal + accounts set up</span>
+        </label>
+        <label class="task-check">
+          <input type="checkbox" data-task-key="/setup::checkin">
+          <span>Confirmed working with your manager</span>
+        </label>
+        
+      </div>
+
+      
+      <section id="what-your-manager-must-arrange-first" class="chapter-section">
+        <h2>What your manager must arrange first</h2>
+
+        
+
+        <p>Send this list to your manager <strong>at least two days before</strong> you start. Do not begin until
+these are confirmed.</p>
+<ul>
+<li>[ ] <strong>Administrator rights on your laptop</strong>, or an IT person available for 30 minutes.
+Installing <a href="/8-day-techboarding/glossary/#term-wsl" class="term-link">WSL</a> requires admin permission. This is the single most common blocker.</li>
+<li>[ ] <strong>Windows 10 <a href="/8-day-techboarding/glossary/#term-version" class="term-link">version</a> 2004 or newer, or Windows 11.</strong> Check by pressing <code>Win + R</code>,
+typing <code>winver</code>, and pressing Enter. If your version is older, IT needs to update it
+first.</li>
+<li>[ ] <strong>Confirmation that WSL is not blocked by company IT policy.</strong> Some corporate laptops
+disable virtualization. If it is blocked, use the <a href="/8-day-techboarding/glossary/#term-git" class="term-link">Git</a> Bash fallback described at the
+end of this chapter and tell your manager.</li>
+<li>[ ] <span class="team-link" data-marker-key="/setup::marker::1"><span class="team-link-label">Your team's answer: which internal systems they will get read-only access to, and by when</span><input type="text" class="team-link-input" data-marker="/setup::marker::1" placeholder="Paste the link or note here — saved only in this browser"></span>
+<strong>No manager or team right now?</strong> Skip this box. Nothing in this program requires
+access to a private company system — every hands-on task from day 3 onward uses either
+your own machine or a public <a href="/8-day-techboarding/glossary/#term-api" class="term-link">API</a> (<a href="/8-day-techboarding/glossary/#term-github" class="term-link">GitHub</a>’s and Open-Meteo’s), so you can do all eight
+days solo with no internal access at all.</li>
+</ul>
+<hr>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="part-1-words-you-need-before-you-can-start" class="chapter-section">
+        <h2>Part 1: Words you need before you can start</h2>
+
+        
+
+        <p>Four terms, and then you start typing.</p>
+
+
+        
+
+        
+
+        
+
+        
+        <div class="term-grid">
+          
+          <div class="term-card" id="term-terminal">
+            <h3>
+              <code>terminal</code>
+              
+              <button type="button" class="tristate" data-term-slug="terminal" data-term-name="terminal">Not yet</button>
+            </h3>
+            <p><strong>In plain words.</strong> A window where you type commands to your computer instead of clicking
+on things. Same computer, same files, different door into it.</p>
+<p><strong>Example.</strong> Instead of opening File Explorer windows and double-clicking through four
+folders to find a project, you type one line and you are there.</p>
+<p><strong>Why a designer cares.</strong> Every developer on your team lives in this window several hours a
+day. Half the words they use are the names of things that happen in it. You do not need to
+be fast in it. You need to stop being afraid of it.</p>
+
+          </div>
+          
+          <div class="term-card" id="term-command">
+            <h3>
+              <code>command</code>
+              
+              <button type="button" class="tristate" data-term-slug="command" data-term-name="command">Not yet</button>
+            </h3>
+            <p><strong>In plain words.</strong> One instruction you type into the terminal and run by pressing Enter.</p>
+<p><strong>Example.</strong> <code>ls</code> means “list what is in this folder.” That is a command.</p>
+<p><strong>Why a designer cares.</strong> When a developer says “just run this command,” you will now know
+that means “copy this line, paste it into the terminal, press Enter.”</p>
+
+          </div>
+          
+          <div class="term-card" id="term-linux">
+            <h3>
+              <code>Linux</code>
+              
+              <button type="button" class="tristate" data-term-slug="linux" data-term-name="Linux">Not yet</button>
+            </h3>
+            <p><strong>In plain words.</strong> An operating system, like Windows or macOS, but the one that almost all
+servers in the world run on. Your product’s code does not run on Windows in production. It
+runs on Linux.</p>
+<p><strong>Example.</strong> The machine serving your product’s website to customers is a Linux machine
+sitting in a data center.</p>
+<p><strong>Why a designer cares.</strong> Because developers write commands assuming Linux. If your terminal
+speaks a different language than theirs, every instruction they give you fails for reasons
+that have nothing to do with you. Fixing that is the point of the next section.</p>
+
+          </div>
+          
+          <div class="term-card" id="term-wsl">
+            <h3>
+              <code>WSL</code>
+              <span class="term-note">Windows Subsystem for Linux</span>
+              <button type="button" class="tristate" data-term-slug="wsl" data-term-name="WSL">Not yet</button>
+            </h3>
+            <p><strong>In plain words.</strong> A feature built into Windows that runs a real Linux system inside your
+Windows machine. Not a separate computer, not a heavy virtual machine. Just Linux, in a
+window, sharing your files.</p>
+<p><strong>Example.</strong> After you set it up, you open a window and you are on Ubuntu, one of the most
+common flavors of Linux, while Windows keeps running normally underneath.</p>
+<p><strong>Why a designer cares.</strong> This is what makes every instruction in this program, and every
+instruction a developer ever gives you, work on your machine exactly as written.</p>
+<hr>
+
+          </div>
+          
+        </div>
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="part-2-turning-your-windows-terminal-into-a-standard-linux-terminal" class="chapter-section">
+        <h2>Part 2: Turning your Windows terminal into a standard Linux terminal</h2>
+
+        
+
+        <p>This is the most important hour of the setup. Follow it exactly.</p>
+<h3 id="step-1-open-powershell-as-administrator" tabindex="-1">Step 1: Open PowerShell as Administrator</h3>
+<ol>
+<li>Press the <strong>Windows key</strong></li>
+<li>Type <code>PowerShell</code></li>
+<li><strong>Right-click</strong> on “Windows PowerShell” in the results and choose <strong>Run as
+administrator</strong></li>
+<li>Click <strong>Yes</strong> on the permission dialog</li>
+</ol>
+<p>A blue or black window opens with a line of text ending in <code>&gt;</code>. That blinking cursor is
+waiting for you. This is PowerShell, the Windows <a href="/8-day-techboarding/glossary/#term-terminal" class="term-link">terminal</a>. You are about to use it once, to
+install the <a href="/8-day-techboarding/glossary/#term-linux" class="term-link">Linux</a> one.</p>
+<h3 id="step-2-install-wsl-and-ubuntu" tabindex="-1">Step 2: Install <a href="/8-day-techboarding/glossary/#term-wsl" class="term-link">WSL</a> and Ubuntu</h3>
+<p>Type this exactly and press Enter:</p>
+<pre><code class="language-powershell">wsl --install
+</code></pre>
+<p><strong>What you should see.</strong> Lines of text scrolling past, mentioning “Virtual Machine
+<a href="/8-day-techboarding/glossary/#term-platform" class="term-link">Platform</a>”, “Windows Subsystem for Linux”, and “Ubuntu”, each followed by an installation
+progress percentage. This takes 5 to 15 minutes depending on your internet speed.</p>
+<p><strong>What it is doing.</strong> Turning on two Windows features, downloading Ubuntu, and installing
+it. <code>--install</code> is called a <em>flag</em>: an option you attach to a <a href="/8-day-techboarding/glossary/#term-command" class="term-link">command</a> to modify what it
+does.</p>
+<h3 id="step-3-restart-your-computer" tabindex="-1">Step 3: Restart your computer</h3>
+<p>When the command finishes it will tell you to restart. Do it. Actually restart, not sleep or
+sign out.</p>
+<h3 id="step-4-finish-the-ubuntu-setup" tabindex="-1">Step 4: Finish the Ubuntu setup</h3>
+<p>After the restart, an Ubuntu window usually opens by itself. If it does not, press the
+Windows key, type <code>Ubuntu</code>, and open it.</p>
+<p><strong>What you should see.</strong> <code>Installing, this may take a few minutes...</code> followed by:</p>
+<pre><code>Enter new UNIX username:
+</code></pre>
+<ol>
+<li>Type a username. Use lowercase letters, no spaces. Your first name is fine.</li>
+<li>Press Enter.</li>
+<li>It asks for a password. <strong>As you type the password, nothing appears on screen. No dots,
+no asterisks, nothing.</strong> This is normal and it is the number one thing that makes people
+think their keyboard has stopped working. Type it and press Enter.</li>
+<li>Type it again to confirm.</li>
+</ol>
+<p><strong>Write this password down somewhere safe.</strong> You will need it every time you install
+software inside Ubuntu. It is not your Windows password and it is not your <a href="/8-day-techboarding/glossary/#term-github" class="term-link">GitHub</a> password.</p>
+<p><strong>What you should see when it succeeds.</strong> A line that looks roughly like this:</p>
+<pre><code>yourname@LAPTOP-XYZ:~$
+</code></pre>
+<p>That line is called the <strong>prompt</strong>. Read it left to right: your username, the machine name,
+then <code>~</code> which means “your home folder”, then <code>$</code> which means “your turn to type.”</p>
+<p><strong>You now have a standard Linux terminal.</strong> Every command a developer gives you will work
+here.</p>
+<h3 id="step-5-update-ubuntu" tabindex="-1">Step 5: Update Ubuntu</h3>
+<p>Type this and press Enter:</p>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+</code></pre>
+<p>It will ask for the password you just created. Type it (again, nothing appears) and press
+Enter.</p>
+<p><strong>What you should see.</strong> A wall of text scrolling for 1 to 3 minutes, ending back at your
+prompt.</p>
+<p><strong>What it means.</strong> <code>sudo</code> means “do this as an administrator.” <code>apt</code> is Ubuntu’s software
+installer. <code>update</code> refreshes the list of available software, <code>upgrade</code> installs the newer
+versions. The <code>&amp;&amp;</code> means “and then, if the first one worked.” The <code>-y</code> means “yes to all
+questions.”</p>
+<p>You just ran your first real command. Note that you now understand every piece of it.</p>
+<h3 id="step-6-install-windows-terminal-optional-but-strongly-recommended" tabindex="-1">Step 6: Install Windows Terminal (optional but strongly recommended)</h3>
+<p>The default Ubuntu window is ugly and hard to use. Windows Terminal is better and free.</p>
+<ol>
+<li>Open the <strong>Microsoft Store</strong></li>
+<li>Search for <strong>Windows Terminal</strong></li>
+<li>Install it</li>
+<li>Open it, click the <strong><code>v</code> arrow</strong> next to the <code>+</code> tab button, and choose <strong>Ubuntu</strong></li>
+</ol>
+<p>From now on, “open your terminal” means: open Windows Terminal, choose the Ubuntu tab.</p>
+<h3 id="step-7-install-vs-code-and-connect-it-to-ubuntu" tabindex="-1">Step 7: Install VS Code and connect it to Ubuntu</h3>
+<p>VS Code is the text editor most developers use. You will use it to read code, not write it.</p>
+<ol>
+<li>Download from <code>https://code.visualstudio.com/</code> and install it, accepting the defaults</li>
+<li>Open VS Code</li>
+<li>Click the <strong>Extensions</strong> icon in the left bar (four squares)</li>
+<li>Search for <strong>WSL</strong> and install the extension published by Microsoft</li>
+<li>Close VS Code</li>
+</ol>
+<p>Now <a href="/8-day-techboarding/glossary/#term-test" class="term-link">test</a> the connection. In your Ubuntu terminal, type:</p>
+<pre><code class="language-bash">code .
+</code></pre>
+<p><strong>What you should see.</strong> VS Code opens, and in the bottom-left corner there is a blue box
+reading <code>WSL: Ubuntu</code>. That blue box means VS Code is editing files inside Linux, not
+Windows. If you ever open a project and that box is missing, you are in the wrong place.</p>
+<p>The <code>.</code> in <code>code .</code> means “this folder, the one I am currently in.”</p>
+<hr>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="part-3-the-six-commands-you-actually-need" class="chapter-section">
+        <h2>Part 3: The six commands you actually need</h2>
+
+        
+
+        <p>Open your Ubuntu <a href="/8-day-techboarding/glossary/#term-terminal" class="term-link">terminal</a> and run each of these in order. Do not just read them.</p>
+<h3 id="three-shortcuts-that-save-you-constantly" tabindex="-1">Three shortcuts that save you constantly</h3>
+<ul>
+<li><strong>Tab</strong> completes what you are typing. Type <code>cd prac</code> then press Tab and it becomes
+<code>cd practice/</code>. Use it every time.</li>
+<li><strong>Up arrow</strong> brings back your previous <a href="/8-day-techboarding/glossary/#term-command" class="term-link">command</a> so you do not retype it.</li>
+<li><strong>Ctrl + C</strong> cancels whatever is running and gives you your prompt back. This is your
+escape hatch when something seems stuck.</li>
+</ul>
+<hr>
+
+
+        
+        <div class="sandbox-block">
+          <p class="sandbox-eyebrow">Try it here first — no install required</p>
+          <se-terminal data-seed="setup"></se-terminal>
+        </div>
+        
+
+        
+
+        
+
+        
+        <div class="term-grid">
+          
+          <div class="term-card" id="term-pwd">
+            <h3>
+              <code>pwd</code>
+              <span class="term-note">where am I?</span>
+              <button type="button" class="tristate" data-term-slug="pwd" data-term-name="pwd">Not yet</button>
+            </h3>
+            <pre><code class="language-bash">pwd
+</code></pre>
+<p>Shows the full path of the folder you are currently in. Expect <code>/home/yourname</code>.</p>
+
+          </div>
+          
+          <div class="term-card" id="term-ls">
+            <h3>
+              <code>ls</code>
+              <span class="term-note">what is here?</span>
+              <button type="button" class="tristate" data-term-slug="ls" data-term-name="ls">Not yet</button>
+            </h3>
+            <pre><code class="language-bash">ls
+</code></pre>
+<p>Lists the contents of the current folder. It is probably empty right now, so nothing
+prints. Try:</p>
+<pre><code class="language-bash">ls -la
+</code></pre>
+<p><code>-la</code> shows everything including hidden files, one per line. Hidden files start with a dot,
+and you will meet an important one on day 5.</p>
+
+          </div>
+          
+          <div class="term-card" id="term-mkdir">
+            <h3>
+              <code>mkdir</code>
+              <span class="term-note">make a folder</span>
+              <button type="button" class="tristate" data-term-slug="mkdir" data-term-name="mkdir">Not yet</button>
+            </h3>
+            <pre><code class="language-bash">mkdir practice
+</code></pre>
+
+          </div>
+          
+          <div class="term-card" id="term-cd">
+            <h3>
+              <code>cd</code>
+              <span class="term-note">go into a folder</span>
+              <button type="button" class="tristate" data-term-slug="cd" data-term-name="cd">Not yet</button>
+            </h3>
+            <pre><code class="language-bash">cd practice
+pwd
+</code></pre>
+<p>The <code>pwd</code> should now end in <code>/practice</code>. To go back up one level:</p>
+<pre><code class="language-bash">cd ..
+</code></pre>
+<p><code>..</code> always means “the folder above this one.”</p>
+
+          </div>
+          
+          <div class="term-card" id="term-touch">
+            <h3>
+              <code>touch</code>
+              <span class="term-note">create an empty file</span>
+              <button type="button" class="tristate" data-term-slug="touch" data-term-name="touch">Not yet</button>
+            </h3>
+            <pre><code class="language-bash">cd practice
+touch notes.txt
+ls
+</code></pre>
+<p>You should see <code>notes.txt</code> listed.</p>
+
+          </div>
+          
+          <div class="term-card" id="term-cat">
+            <h3>
+              <code>cat</code>
+              <span class="term-note">show me what is in this file</span>
+              <button type="button" class="tristate" data-term-slug="cat" data-term-name="cat">Not yet</button>
+            </h3>
+            <pre><code class="language-bash">cat notes.txt
+</code></pre>
+<p>Nothing prints, because the file is empty. That is a correct result, not an error.</p>
+
+          </div>
+          
+        </div>
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="part-4-accounts-and-tools" class="chapter-section">
+        <h2>Part 4: Accounts and tools</h2>
+
+        
+
+        <h3 id="github-account" tabindex="-1"><a href="/8-day-techboarding/glossary/#term-github" class="term-link">GitHub</a> account</h3>
+<ol>
+<li>Go to <code>https://github.com/</code> and click <strong>Sign up</strong></li>
+<li>Use a personal email, not necessarily your work one</li>
+<li>Choose a username you would be comfortable putting on a CV. Lowercase, no numbers if you
+can avoid it.</li>
+<li>Verify your email</li>
+<li>Enable two-factor <a href="/8-day-techboarding/glossary/#term-token" class="term-link">authentication</a> when prompted. Use an authenticator app on your phone.</li>
+</ol>
+<p>You will use this account on days 5 and 6. Do not worry about what GitHub is yet.</p>
+<h3 id="postman-account" tabindex="-1">Postman account</h3>
+<ol>
+<li>Go to <code>https://www.postman.com/downloads/</code></li>
+<li>Download the Windows app and install it</li>
+<li>Create a free account</li>
+</ol>
+<p>You will use this on day 7 to send your first <a href="/8-day-techboarding/glossary/#term-api" class="term-link">API</a> <a href="/8-day-techboarding/glossary/#term-request" class="term-link">request</a>.</p>
+<h3 id="your-glossary-file" tabindex="-1">Your glossary file</h3>
+<p>Create the file you will fill in every day for the next two weeks:</p>
+<pre><code class="language-bash">cd ~
+mkdir dev-vocab
+cd dev-vocab
+touch my-glossary.md
+code .
+</code></pre>
+<p>VS Code opens on that folder with the blue <code>WSL: Ubuntu</code> box. Type a heading into
+<code>my-glossary.md</code> and save with <code>Ctrl + S</code>:</p>
+<pre><code class="language-markdown"># My Glossary</code></pre>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="setup" class="chapter-section">
+        <h2>Setup</h2>
+
+        
+
+        <pre><code>
+This file is yours. Every term goes in it in your own words. Never copy the definitions from
+this program.
+
+---</code></pre>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="if-wsl-is-blocked-by-it-the-git-bash-fallback" class="chapter-section">
+        <h2>If WSL is blocked by IT: the Git Bash fallback</h2>
+
+        
+
+        <p>If <code>wsl --install</code> fails with a permissions or virtualization error and IT cannot enable it,
+use <a href="/8-day-techboarding/glossary/#term-git" class="term-link">Git</a> Bash instead. It is a smaller, more limited <a href="/8-day-techboarding/glossary/#term-linux" class="term-link">Linux</a>-style <a href="/8-day-techboarding/glossary/#term-terminal" class="term-link">terminal</a>, but it handles
+everything in this program except the <code>sudo apt</code> commands.</p>
+<ol>
+<li>Download Git for Windows from <code>https://git-scm.com/download/win</code></li>
+<li>Run the installer and accept every default</li>
+<li>Press the Windows key, type <code>Git Bash</code>, and open it</li>
+</ol>
+<p>The prompt looks slightly different but <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir</code>, <code>touch</code>, and <code>cat</code> all
+work identically, and Git is already installed. Tell your manager you are on the fallback so
+nobody is surprised on day 5.</p>
+<hr>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+      </section>
+      
+      <section id="common-mistakes" class="chapter-section">
+        <h2>Common mistakes</h2>
+
+        
+
+        <table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>What is actually wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing appears when typing your password</td>
+<td>Nothing is supposed to appear. Keep typing, press Enter.</td>
+</tr>
+<tr>
+<td><code>wsl --install</code> says access denied</td>
+<td>PowerShell was not opened as Administrator. Close it and right-click, Run as administrator.</td>
+</tr>
+<tr>
+<td><code>command not found</code></td>
+<td>A typo, usually. <a href="/8-day-techboarding/glossary/#term-linux" class="term-link">Linux</a> commands are all lowercase and spelling matters.</td>
+</tr>
+<tr>
+<td>VS Code opens without the blue <code>WSL: Ubuntu</code> box</td>
+<td>You opened VS Code from Windows instead of typing <code>code .</code> in Ubuntu.</td>
+</tr>
+<tr>
+<td><code>cd Practice</code> fails but <code>cd practice</code> works</td>
+<td>Linux treats uppercase and lowercase as different. Always match exactly.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        <div class="se-quiz" data-quiz-id="setup-common-mistakes">
+          <p class="quiz-eyebrow">Self-check</p>
+          <script type="application/json">{"id":"setup-common-mistakes","chapterSlug":"/setup","sectionId":"common-mistakes","type":"categorize","citation":{"file":"00-setup.md","lineStart":351,"lineEnd":361,"anchorText":"cd Practice"},"prompt":"Real Ubuntu terminal, a folder literally named Practice. Which commands work?","categories":["Works","Fails"],"items":[{"text":"cd Practice","answer":"Works","explain":"Matches the folder's exact case."},{"text":"cd practice","answer":"Fails","explain":"Linux is case-sensitive — this is a different, nonexistent name."},{"text":"GIT STATUS","answer":"Fails","explain":"Linux commands are lowercase; this is “command not found.”"},{"text":"ls -la","answer":"Works","explain":"Standard flag, works regardless of what's in the folder."}]}</script>
+        </div>
+        
+      </section>
+      
+      <section id="by-now-you-should-be-able-to" class="chapter-section">
+        <h2>By now you should be able to</h2>
+
+        
+
+        <ul>
+<li>[ ] Open a <a href="/8-day-techboarding/glossary/#term-linux" class="term-link">Linux</a> <a href="/8-day-techboarding/glossary/#term-terminal" class="term-link">terminal</a> on your Windows laptop</li>
+<li>[ ] Explain what <a href="/8-day-techboarding/glossary/#term-wsl" class="term-link">WSL</a> is in one sentence</li>
+<li>[ ] Say where you are with <code>pwd</code> and list what is there with <code>ls</code></li>
+<li>[ ] Create a folder, go into it, and create a file</li>
+<li>[ ] Open a folder in VS Code from the terminal and confirm you are in WSL</li>
+<li>[ ] Log in to <a href="/8-day-techboarding/glossary/#term-github" class="term-link">GitHub</a> and Postman</li>
+<li>[ ] Use Tab, Up arrow, and Ctrl + C without thinking about it</li>
+</ul>
+<hr>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        <ul class="checklist checklist--interactive">
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::0">Not yet</button>
+            <span>Open a Linux terminal on your Windows laptop</span>
+          </li>
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::1">Not yet</button>
+            <span>Explain what WSL is in one sentence</span>
+          </li>
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::2">Not yet</button>
+            <span>Say where you are with `pwd` and list what is there with `ls`</span>
+          </li>
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::3">Not yet</button>
+            <span>Create a folder, go into it, and create a file</span>
+          </li>
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::4">Not yet</button>
+            <span>Open a folder in VS Code from the terminal and confirm you are in WSL</span>
+          </li>
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::5">Not yet</button>
+            <span>Log in to GitHub and Postman</span>
+          </li>
+          
+          <li>
+            <button type="button" class="tristate" data-cap-id="/setup::cap::6">Not yet</button>
+            <span>Use Tab, Up arrow, and Ctrl + C without thinking about it</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+        <div class="se-quiz" data-quiz-id="setup-wsl-recall">
+          <p class="quiz-eyebrow">Self-check</p>
+          <script type="application/json">{"id":"setup-wsl-recall","chapterSlug":"/setup","sectionId":"by-now-you-should-be-able-to","type":"open","citation":{"file":"00-setup.md","lineStart":73,"lineEnd":75,"anchorText":"runs a real Linux system inside your"},"prompt":"Explain what WSL is, in one sentence, with the chapter closed.","modelAnswer":"WSL is a feature built into Windows that runs a real Linux system inside your Windows machine, in a window, sharing your files — not a separate computer or a heavy virtual machine."}</script>
+        </div>
+        
+      </section>
+      
+      <section id="resources" class="chapter-section">
+        <h2>Resources</h2>
+
+        
+
+        <ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft’s official WSL install guide</a> — the authoritative <a href="/8-day-techboarding/glossary/#term-version" class="term-link">version</a> of Part 2, useful if a step behaves differently on your machine. 10 minutes.</li>
+<li><a href="https://ubuntu.com/tutorials/command-line-for-beginners">Ubuntu’s command line for beginners</a> — a gentle expansion of Part 3 with more commands. 30 minutes.</li>
+<li><a href="https://code.visualstudio.com/docs/remote/wsl-tutorial">VS Code in WSL</a> — what the blue box means and what else the extension does. 15 minutes.</li>
+</ul>
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        <ul class="resource-list">
+          
+          <li><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft&#39;s official WSL install guide</a> — the authoritative version of Part 2, useful if a step behaves differently on your machine. 10 minutes.</li>
+          
+          <li><a href="https://ubuntu.com/tutorials/command-line-for-beginners">Ubuntu&#39;s command line for beginners</a> — a gentle expansion of Part 3 with more commands. 30 minutes.</li>
+          
+          <li><a href="https://code.visualstudio.com/docs/remote/wsl-tutorial">VS Code in WSL</a> — what the blue box means and what else the extension does. 15 minutes.</li>
+          
+        </ul>
+        
+
+        
+      </section>
+      
+
+      <nav class="chapter-pager">
+        <span></span>
+        
+        <a class="chapter-pager-link chapter-pager-link--next" href="/8-day-techboarding/day/1/">
+          <span class="chapter-pager-label">Next</span>
+          <span>Day 1: How Software Gets Built</span>
+        </a>
+        
+      </nav>
+    </article>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="brick-band" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p>
+        <strong>Speaking Engineering</strong> — An 8-Day Vocabulary Program for Product Designers.
+        A public curriculum; the source Markdown is
+        <a href="https://github.com/mrsadri/8-day-techboarding">on GitHub</a>.
+      </p>
+      <p class="footer-links">
+        <a href="/8-day-techboarding/about/">About &amp; contributing</a>
+        <span aria-hidden="true">·</span>
+        <a href="/8-day-techboarding/managers/">For managers</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/mrsadri/8-day-techboarding/issues">Report an issue</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>window.SE_PATH_PREFIX = "/8-day-techboarding/";</script>
+  <script src="/8-day-techboarding/assets/js/site.js"></script>
+  <script src="/8-day-techboarding/assets/js/state.js"></script>
+  <script src="/8-day-techboarding/assets/js/progress-ui.js"></script>
+  <script src="/8-day-techboarding/assets/js/quiz.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/fs.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/git.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/shell.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/seeds.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/guided.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/terminal-element.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/api-sandbox-element.js"></script>
+  <script src="/8-day-techboarding/assets/js/sandbox/code-editor-element.js"></script>
+</body>
+</html>
