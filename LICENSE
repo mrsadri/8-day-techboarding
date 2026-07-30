@@ -1,0 +1,15 @@
+This repository uses two licenses for two different kinds of content:
+
+- **Site code** (Eleventy templates, JavaScript, CSS, build scripts, tests,
+  CI workflows, and everything under `src/`, `lib/`, and `test/` except the
+  curriculum Markdown) is licensed under the **MIT License** — see
+  `LICENSE-CODE`.
+
+- **Curriculum content** (`README.md`, `00-setup.md`, and `01` through
+  `08-*.md`) is licensed under **Creative Commons
+  Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** — see
+  `LICENSE-CONTENT`.
+
+In short: reuse, adapt, and remix the curriculum freely, with attribution
+and under the same license; reuse the site's code under the permissive MIT
+terms. See each file for the full legal text.

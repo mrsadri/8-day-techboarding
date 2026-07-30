@@ -41,27 +41,36 @@ permalink: "/about/index.html"
 
     <h2>Storage and privacy</h2>
     <p>
-      This site has no backend, no accounts, and no analytics. It does not currently store
-      any progress in your browser — this first version is the readable curriculum itself:
-      every chapter, the generated glossary, and the resource index. Progress tracking, in
-      local storage only, is planned as a later addition and will be announced here when it
-      ships.
+      This site has no backend, no accounts, and no third-party analytics. All of your
+      progress — task checkboxes, capability and term confidence, team-link answers, solo/team
+      mode — lives in a single <code>localStorage</code> key in your browser only. See
+      <a href="{{ '/progress/' | url }}">/progress/</a> for what that means in practice, and for
+      export, import, and wipe.
     </p>
 
     <h2>Contributing</h2>
     <p>
-      Found a dead link, a wrong instruction, or a typo? The fastest path is
-      <a href="{{ site.repo }}/issues/new">opening an issue</a>. If you'd rather fix it
-      yourself, every chapter is a plain <code>.md</code> file at the root of
+      Found a dead link, a wrong instruction, or a typo? Use one of the issue templates:
+      <a href="{{ site.repo }}/issues/new?template=term-wrong.yml">a term is wrong</a> or
+      <a href="{{ site.repo }}/issues/new?template=dead-link.yml">a link is dead</a>. If you'd
+      rather fix it yourself, every chapter is a plain <code>.md</code> file at the root of
       <a href="{{ site.repo }}">the repository</a> — GitHub's own web editor is enough to
-      propose a fix, no local toolchain required.
+      propose a fix, no local toolchain required. Opening a pull request from the web editor
+      automatically gets a preview deployment posted as a comment, so you (and a reviewer) can
+      see the rendered result before it merges. See
+      <a href="{{ site.repo }}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for the full
+      walkthrough, and <a href="{{ site.repo }}/blob/main/RUNBOOK.md">RUNBOOK.md</a> if you're
+      maintaining this site and something has broken (a dead endpoint, a failed link check).
     </p>
 
     <h2>Licence</h2>
     <p>
-      A licence has not been finalized yet for this project. Until it is, please treat the
-      curriculum text and site code as "all rights reserved" and open an issue if you'd like
-      to reuse either.
+      Two licenses, for two different things. The curriculum content (the README and the nine
+      chapter files) is <a href="{{ site.repo }}/blob/main/LICENSE-CONTENT">CC BY-SA 4.0</a> —
+      free to reuse and adapt, with attribution, under the same license. The site's code
+      (templates, JavaScript, CSS, build tooling) is
+      <a href="{{ site.repo }}/blob/main/LICENSE-CODE">MIT</a> — free to reuse with no
+      conditions beyond keeping the copyright notice.
     </p>
   </div>
 </div>

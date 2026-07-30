@@ -6,16 +6,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,18 +24,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check-anchors
+      - run: npm run check-conventions
       - run: npm run build
       - run: npm run check-links
-      - uses: actions/upload-pages-artifact@v3
+      # Deploys to the gh-pages branch (not the newer "deploy from Actions
+      # artifact" mechanism), and specifically with keep_files: true, so
+      # that PR preview deployments living under pr-preview/ on the same
+      # branch (see pr-preview.yml) survive every production deploy.
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          keep_files: true

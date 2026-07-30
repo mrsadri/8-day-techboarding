@@ -3,12 +3,15 @@
   "version": "1.0.0",
   "description": "Speaking Engineering: An 8-Day Vocabulary Program for Product Designers — interactive site",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
     "check-links": "node lib/check-links.js",
     "check-anchors": "node lib/check-anchors.js",
+    "check-conventions": "node lib/check-conventions.js",
     "check-endpoints": "node lib/check-endpoints.js",
+    "check-external-links": "node lib/check-external-links.js",
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {

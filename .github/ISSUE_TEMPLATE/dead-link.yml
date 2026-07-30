@@ -1,0 +1,37 @@
+name: A link is dead
+description: An external resource link 404s, redirects somewhere unexpected, or a sandbox endpoint (GitHub/Open-Meteo API) has changed behavior.
+title: "[link] "
+labels: ["content", "link"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Which URL?
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where does it appear?
+      placeholder: e.g. 07-day-seven-apis-and-architecture.md Resources section, or "the API sandbox on day 7"
+    validations:
+      required: true
+  - type: dropdown
+    id: problem-type
+    attributes:
+      label: What's wrong?
+      options:
+        - "404 / page not found"
+        - "Redirects somewhere unexpected"
+        - "Content changed and the reading instruction no longer matches"
+        - "A sandbox endpoint (GitHub or Open-Meteo API) returns something different than expected"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you expect, and what actually happens? A screenshot or the response body helps.
+    validations:
+      required: true

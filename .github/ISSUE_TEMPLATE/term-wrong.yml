@@ -1,0 +1,31 @@
+name: A term is wrong
+description: A glossary term's definition, example, or "why a designer cares" line is inaccurate, unclear, or contradicts another chapter.
+title: "[term] "
+labels: ["content", "term"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Which term?
+      placeholder: e.g. "feature flag", "staging area"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Which file and day is it on?
+      placeholder: e.g. 04-day-four-shipping-to-users.md, day 4
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong with it?
+      description: Quote the current text if you can, and explain what's inaccurate, unclear, or contradictory.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix (optional)
+      description: If you already know what it should say instead, put it here. You're also welcome to open a pull request directly — see CONTRIBUTING.md.
