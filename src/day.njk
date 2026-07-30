@@ -7,7 +7,7 @@ permalink: "{{ chapter.slug }}/index.html"
 layout: base.njk
 eleventyComputed:
   title: "{{ chapter.title }}"
-  description: "Day {{ chapter.day }} of Speaking Engineering: {{ chapter.title }}."
+  description: "Day {{ chapter.day }} of Tech Fluency for Designers: {{ chapter.title }}."
 ---
 {% set prevChapter = chapters | findChapter(chapter.day - 1) %}
 {% set nextChapter = chapters | findChapter(chapter.day + 1) %}

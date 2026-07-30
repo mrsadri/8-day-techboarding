@@ -308,7 +308,7 @@ You will use this on day 7 to send your first API request.
 
 ### Your glossary file
 
-Create the file you will fill in every day for the next two weeks:
+Create the file you will fill in every day for the next eight days:
 
 ```bash
 cd ~

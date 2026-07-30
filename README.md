@@ -1,4 +1,6 @@
-# Speaking Engineering: A Two-Week Vocabulary Program for Product Designers
+# Tech Fluency for Designers
+
+Eight hands-on days. Learn each term in a practical way.
 
 A practical, hands-on program that takes a designer with no technical background from "I
 nod along in standups" to "I understand what they are saying, and I can ask the right
@@ -25,7 +27,7 @@ beyond how to use a browser, Figma, and your laptop.
 
 ---
 
-## How the two weeks are structured
+## How the eight days are structured
 
 - **8 working days**, roughly **4 hours per day**
 - One chapter per day, plus a setup chapter to complete before day 1
@@ -40,7 +42,7 @@ not skip ahead.
 
 Most technical glossaries start with code. This one starts with the words you already hear
 in meetings every week, because those are the ones costing you the most right now. Code
-vocabulary comes later, once the surrounding process makes sense.
+terms come later, once the surrounding process makes sense.
 
 ---
 
@@ -113,7 +115,7 @@ Use them, but hold to these rules:
 2. **Make them explain in their own words.** If they recite this document back at you, ask
    "and what would that look like on our product?" A term they cannot attach to a real example
    is a term they do not have yet.
-3. **Let them be wrong out loud.** The whole point of these two weeks is that being confused
+3. **Let them be wrong out loud.** The whole point of these eight days is that being confused
    in front of you is safe, so that they are not confused silently in front of engineers for
    the next two years.
 4. **Do not add scope mid-week.** If they ask about something from a later day, write it
@@ -150,5 +152,6 @@ Day 8 ends with a personal glossary and an end-to-end narrative in their own wor
 next steps:
 
 - Sit in on one full sprint cycle and mark every term they now recognize
-- Take the vocabulary into design work: writing acceptance criteria, reading API responses
-  when speccing empty states, and knowing which states exist because the system can fail
+- Take what they practiced into design work: writing acceptance criteria, reading API
+  responses when speccing empty states, and knowing which states exist because the system
+  can fail

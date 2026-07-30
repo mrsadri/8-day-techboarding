@@ -1,4 +1,4 @@
-/* Speaking Engineering — client-side progress state.
+/* Tech Fluency for Designers — client-side progress state.
  * One versioned localStorage key, no backend, no accounts (PLAN.md section 6).
  * Exposed as window.SEState for the rest of the progress UI to use.
  */

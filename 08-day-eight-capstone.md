@@ -3,7 +3,7 @@
 ## Why this matters
 
 You have seven days of vocabulary. Vocabulary in isolation is trivia. Today you connect it
-into a single story, because that story is the actual product of these two weeks.
+into a single story, because that story is the actual product of these eight days.
 
 There are no new terms today. Every word you use has been defined earlier in this program.
 If you reach for one you cannot define, that is the signal for where to go back.
@@ -96,7 +96,7 @@ owns it.
 
 Write two or three sentences on whether you were right and what you would predict
 differently now. This is a small thing and it is one of the more honest measures of what
-changed in two weeks.
+changed in these eight days.
 
 ### Step 4: Prepare the presentation
 
@@ -144,7 +144,7 @@ After presenting, ask:
    staging area versus staging environment, pull versus pull request, revert versus rollback,
    deploy versus release. Add your own.
 
-3. **The forward list.** Write down the five terms you heard during these two weeks that
+3. **The forward list.** Write down the five terms you heard during these eight days that
    this program never explained. Send that list to your manager.
 
 ## Time budget

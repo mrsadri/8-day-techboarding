@@ -1,5 +1,12 @@
 # PLAN.md
 
+> **Historical note (2026-07-30):** the project described below was renamed from "Speaking
+> Engineering" to **"Tech Fluency for Designers"** after this plan was written and largely
+> implemented. This document is left as the historical design record it was written as —
+> the "Speaking Engineering" name throughout the body (including the C-05 decision to
+> retitle to that name) reflects the project's name at the time of writing, not its current
+> name.
+
 Plan for turning the `8-day-techboarding` Markdown curriculum into a public, interactive,
 open-source learning site hosted on GitHub Pages.
 

@@ -1,7 +1,7 @@
 {
-  "name": "speaking-engineering",
+  "name": "tech-fluency-for-designers",
   "version": "1.0.0",
-  "description": "Speaking Engineering: An 8-Day Vocabulary Program for Product Designers — interactive site",
+  "description": "Tech Fluency for Designers: Eight hands-on days. Learn each term in a practical way. — interactive site",
   "private": true,
   "license": "MIT",
   "scripts": {

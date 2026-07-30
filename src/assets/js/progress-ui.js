@@ -128,7 +128,7 @@
     var blob = new Blob([S.exportData()], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "speaking-engineering-progress.json";
+    a.download = "tech-fluency-progress.json";
     a.click();
     hideBanner();
   }

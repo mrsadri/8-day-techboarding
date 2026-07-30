@@ -304,7 +304,7 @@ diagram is now the map of your team's entire delivery process, and you drew it y
 
 **Time: 30 minutes. Person: tech lead or whoever handles releases.**
 
-This is the most valuable conversation of the two weeks. Ask:
+This is the most valuable conversation of the eight days. Ask:
 
 1. Walk me through our last real production release, minute by minute. Who did what?
 2. Do we do canary or percentage rollouts, or does everything go to everyone at once? Why

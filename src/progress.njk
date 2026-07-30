@@ -76,14 +76,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var blob = new Blob([S.exportData()], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "speaking-engineering-progress.json";
+    a.download = "tech-fluency-progress.json";
     a.click();
   });
 
   document.getElementById("export-md-btn").addEventListener("click", function () {
     fetch(window.SE_PATH_PREFIX + "assets/data/site-data.json").then(function (r) { return r.json(); }).then(function (siteData) {
       var state = S.getState();
-      var lines = ["# My glossary and confusion list", "", "_Exported from Speaking Engineering._", ""];
+      var lines = ["# My glossary and confusion list", "", "_Exported from Tech Fluency for Designers._", ""];
       lines.push("## Confusion list");
       lines.push("");
       lines.push("Terms marked \"shaky\" or \"not yet\":");
