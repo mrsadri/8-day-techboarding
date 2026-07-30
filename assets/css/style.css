@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------- */
-/* Speaking Engineering — Roman-arch / brick, warm-paper design language. */
+/* Tech Fluency for Designers — Roman-arch / brick, warm-paper design language. */
 /* ---------------------------------------------------------------------- */
 
 @font-face {
@@ -204,11 +204,17 @@ li { margin-bottom: 0.4em; }
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.1rem;
+}
+.brand-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .brand-mark {
   display: inline-flex;
@@ -629,6 +635,7 @@ li { margin-bottom: 0.4em; }
 @media (max-width: 480px) {
   body { font-size: 16px; }
   .hero-inner { padding: 3rem 1.2rem 2.5rem; }
+  .brand-text { min-width: 0; max-width: 46vw; }
 }
 
 /* ---------------------------------------------------------------------- */
