@@ -1,0 +1,136 @@
+---
+layout: base.njk
+title: Your progress
+description: "Export, import, or reset your saved progress. Progress lives only in this browser — no account, no server."
+permalink: "/progress/index.html"
+---
+<div class="section-block">
+  <div class="prose-narrow">
+    <p class="eyebrow">Saved in this browser only</p>
+    <h1>Your progress</h1>
+
+    <div id="progress-stats" class="progress-stats">
+      <p>Loading…</p>
+    </div>
+
+    <h2>Mode</h2>
+    <p>Currently: <strong data-current-mode>team</strong>. This changes how conversation and check-in sections are framed on every day page.</p>
+    <div class="mode-switch-buttons">
+      <button type="button" class="button button--ghost" data-set-mode="team">With a team</button>
+      <button type="button" class="button button--ghost" data-set-mode="solo">Solo</button>
+    </div>
+
+    <h2>Export</h2>
+    <p>Download everything as a single JSON file. Do this before switching devices, clearing browser data, or using a private window.</p>
+    <button type="button" id="export-json-btn" class="button button--primary">Download progress (.json)</button>
+    <button type="button" id="export-md-btn" class="button button--ghost">Download glossary + confusion list (.md)</button>
+
+    <h2>Import</h2>
+    <p>Merges into what's already here — it never overwrites a more-complete answer with a less-complete one.</p>
+    <input type="file" id="import-file-input" accept="application/json">
+    <div id="import-summary" class="import-summary" hidden></div>
+
+    <h2>Reset</h2>
+    <p>Wipes everything in this browser. Cannot be undone — export first if you want to keep it.</p>
+    <button type="button" id="wipe-btn" class="button button--ghost button--danger">Wipe all progress</button>
+
+    <h2>What "saved in this browser" actually means</h2>
+    <ul>
+      <li>Progress does not follow you across devices — a different browser or computer starts fresh.</li>
+      <li>Clearing browsing data, cookies, or site data wipes it along with everything else.</li>
+      <li>Private/incognito windows keep nothing after the window closes.</li>
+      <li>Different browsers on the same machine (Chrome vs. Edge) are two separate learners here.</li>
+      <li>A fork of this site published to a different address starts empty.</li>
+      <li>Safari in particular can evict site data after about a week of no visits.</li>
+      <li>Nothing is backed up anywhere else. If it's gone, it's gone — export is the only backup.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.SEState) return;
+  var S = window.SEState;
+
+  function refreshStats() {
+    fetch(window.SE_PATH_PREFIX + "assets/data/site-data.json").then(function (r) { return r.json(); }).then(function (siteData) {
+      var state = S.getState();
+      var tasksDone = Object.values(state.tasks).filter(function (v) { return v === "done"; }).length;
+      var capDone = Object.values(state.capability).filter(function (v) { return v === "confident"; }).length;
+      var termsDone = Object.values(state.terms).filter(function (v) { return v === "confident"; }).length;
+      document.getElementById("progress-stats").innerHTML =
+        "<ul class='progress-stats-list'>" +
+        "<li><strong>" + tasksDone + " / " + siteData.counts.tasks + "</strong> tasks done</li>" +
+        "<li><strong>" + capDone + " / " + siteData.counts.capability + "</strong> capabilities marked confident</li>" +
+        "<li><strong>" + termsDone + " / " + siteData.counts.terms + "</strong> terms marked confident</li>" +
+        "<li>Started " + new Date(state.startedAt).toLocaleDateString() + "</li>" +
+        "</ul>";
+      var modeEl = document.querySelector("[data-current-mode]");
+      if (modeEl) modeEl.textContent = state.mode || "team (default)";
+    });
+  }
+  refreshStats();
+  window.addEventListener("se:state-changed", refreshStats);
+
+  document.getElementById("export-json-btn").addEventListener("click", function () {
+    var blob = new Blob([S.exportData()], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "speaking-engineering-progress.json";
+    a.click();
+  });
+
+  document.getElementById("export-md-btn").addEventListener("click", function () {
+    fetch(window.SE_PATH_PREFIX + "assets/data/site-data.json").then(function (r) { return r.json(); }).then(function (siteData) {
+      var state = S.getState();
+      var lines = ["# My glossary and confusion list", "", "_Exported from Speaking Engineering._", ""];
+      lines.push("## Confusion list");
+      lines.push("");
+      lines.push("Terms marked \"shaky\" or \"not yet\":");
+      lines.push("");
+      Object.keys(state.terms).forEach(function (slug) {
+        if (state.terms[slug] !== "confident") lines.push("- " + slug + " (" + state.terms[slug] + ")");
+      });
+      lines.push("");
+      lines.push("## Team links / answers");
+      lines.push("");
+      Object.keys(state.teamLinks).forEach(function (k) {
+        if (state.teamLinks[k]) lines.push("- **" + k + ":** " + state.teamLinks[k]);
+      });
+      var blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "my-confusion-list.md";
+      a.click();
+    });
+  });
+
+  document.getElementById("import-file-input").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var result = S.importMerge(reader.result);
+      var out = document.getElementById("import-summary");
+      out.hidden = false;
+      if (!result.ok) {
+        out.textContent = result.error;
+        return;
+      }
+      var parts = Object.keys(result.summary).map(function (k) {
+        var s = result.summary[k];
+        return k + ": +" + s.added + " added, " + s.changed + " improved";
+      });
+      out.textContent = "Merged. " + parts.join(" · ");
+      refreshStats();
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("wipe-btn").addEventListener("click", function () {
+    if (!confirm("Wipe all saved progress in this browser? This cannot be undone.")) return;
+    S.wipe();
+    refreshStats();
+  });
+});
+</script>

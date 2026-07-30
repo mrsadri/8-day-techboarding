@@ -29,7 +29,9 @@
       <div class="nav-links" id="nav-panel">
         <a href="{{ '/#days' | url }}">Days</a>
         <a href="{{ '/glossary/' | url }}">Glossary</a>
+        <a href="{{ '/confusables/' | url }}">Confusable pairs</a>
         <a href="{{ '/resources/' | url }}">Resources</a>
+        <a href="{{ '/progress/' | url }}">Progress</a>
         <a href="{{ '/managers/' | url }}">For managers</a>
         <a href="{{ '/about/' | url }}">About</a>
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark">
@@ -39,6 +41,8 @@
       </div>
     </nav>
   </header>
+
+  <div id="se-banner" class="se-banner-slot"></div>
 
   <main id="main">
     {{ content | safe }}
@@ -62,6 +66,10 @@
     </div>
   </footer>
 
+  <script>window.SE_PATH_PREFIX = "{{ site.pathPrefix }}";</script>
   <script src="{{ '/assets/js/site.js' | url }}"></script>
+  <script src="{{ '/assets/js/state.js' | url }}"></script>
+  <script src="{{ '/assets/js/progress-ui.js' | url }}"></script>
+  <script src="{{ '/assets/js/quiz.js' | url }}"></script>
 </body>
 </html>

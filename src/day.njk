@@ -37,9 +37,60 @@ eleventyComputed:
       <p class="depends-on"><strong>Before this:</strong> {{ dependsOn }}</p>
       {% endif %}
 
+      <div class="chapter-task-bar">
+        <label class="task-check">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::read">
+          <span>I've read this chapter</span>
+        </label>
+        {% if chapter.kind == 'setup' %}
+        <label class="task-check">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::handson">
+          <span>Terminal + accounts set up</span>
+        </label>
+        <label class="task-check">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::checkin">
+          <span>Confirmed working with your manager</span>
+        </label>
+        {% endif %}
+      </div>
+
       {% for section in chapter.sections %}
       <section id="{{ section.id }}" class="chapter-section">
         <h2>{{ section.title }}</h2>
+
+        {% if section.id == "hands-on-task" %}
+        <label class="task-check task-check--section">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::handson">
+          <span>Hands-on task done</span>
+        </label>
+        {% elif section.id == "conversation-task" %}
+        <label class="task-check task-check--section">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::conversation">
+          <span>Conversation done</span>
+        </label>
+        <p class="solo-only mode-banner">
+          <strong>Solo right now?</strong> This is the highest-value part of today, and there is
+          no equivalent substitute for a real colleague. If you can, post these questions in a
+          public community for designers and see how people answer. Otherwise, write out the
+          answer you would expect for each question yourself, honestly, before moving on.
+        </p>
+        {% elif section.id == "written-exercise" %}
+        <label class="task-check task-check--section">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::written">
+          <span>Written exercise done</span>
+        </label>
+        {% elif section.id == "end-of-day-check-in" %}
+        <label class="task-check task-check--section">
+          <input type="checkbox" data-task-key="{{ chapter.slug }}::checkin">
+          <span>Check-in done</span>
+        </label>
+        <p class="solo-only mode-banner">
+          <strong>Solo mode:</strong> answer these yourself, in writing, as if a colleague asked
+          them. The proof question especially — if you can't answer it honestly, the day isn't
+          genuinely done yet, no matter who's checking.
+        </p>
+        {% endif %}
+
         {{ section.html | safe }}
 
         {% if section.terms.length %}
@@ -49,6 +100,7 @@ eleventyComputed:
             <h3>
               <code>{{ term.display }}</code>
               {% if term.note %}<span class="term-note">{{ term.note }}</span>{% endif %}
+              <button type="button" class="tristate" data-term-slug="{{ term.slug }}" data-term-name="{{ term.display }}">Not yet</button>
             </h3>
             {{ term.bodyHtml | safe }}
           </div>
@@ -56,10 +108,13 @@ eleventyComputed:
         </div>
         {% endif %}
 
-        {% if section.id == "by-now-you-should-be-able-to" and chapter.checklist.length %}
-        <ul class="checklist">
-          {% for item in chapter.checklist %}
-          <li>{{ item }}</li>
+        {% if section.id == "by-now-you-should-be-able-to" and chapter.checklistItems.length %}
+        <ul class="checklist checklist--interactive">
+          {% for item in chapter.checklistItems %}
+          <li>
+            <button type="button" class="tristate" data-cap-id="{{ item.id }}">Not yet</button>
+            <span>{{ item.text }}</span>
+          </li>
           {% endfor %}
         </ul>
         {% endif %}
@@ -71,6 +126,13 @@ eleventyComputed:
           {% endfor %}
         </ul>
         {% endif %}
+
+        {% for quiz in quizzes | quizzesFor(chapter.slug, section.id) %}
+        <div class="se-quiz" data-quiz-id="{{ quiz.id }}">
+          <p class="quiz-eyebrow">Self-check</p>
+          <script type="application/json">{{ quiz | dump | safe }}</script>
+        </div>
+        {% endfor %}
       </section>
       {% endfor %}
 

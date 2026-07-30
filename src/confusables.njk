@@ -1,0 +1,40 @@
+---
+layout: base.njk
+title: Confusable pairs
+description: "The word-collisions the curriculum flags on purpose — an empty confusion list is a warning sign, not a good one."
+permalink: "/confusables/index.html"
+---
+<div class="section-block">
+  <div class="prose-narrow">
+    <p class="eyebrow">The pairs that trip everyone up</p>
+    <h1>Confusable pairs</h1>
+    <p>
+      The day 8 manager guidance says an <strong>empty</strong> confusion list is a warning
+      sign — it almost always means the collisions haven't been noticed yet, not that
+      they've been resolved. These are the ones the curriculum names on purpose.
+    </p>
+  </div>
+</div>
+
+<div class="section-block">
+  <div class="confusables-list">
+    {% for pair in confusables %}
+    <article class="confusable-card">
+      <div class="confusable-sides">
+        <div class="confusable-side">
+          <h2><code>{{ pair.a.term }}</code></h2>
+          <p class="term-note">day {{ pair.a.day }}</p>
+          <p>{{ pair.a.meaning }}</p>
+        </div>
+        <div class="confusable-vs" aria-hidden="true">vs</div>
+        <div class="confusable-side">
+          <h2><code>{{ pair.b.term }}</code></h2>
+          <p class="term-note">day {{ pair.b.day }}</p>
+          <p>{{ pair.b.meaning }}</p>
+        </div>
+      </div>
+      <p class="confusable-test"><strong>Tell them apart:</strong> {{ pair.test }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</div>

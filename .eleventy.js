@@ -11,6 +11,10 @@ module.exports = function (eleventyConfig) {
     return `${n} ${word}${n === 1 ? "" : "s"}`;
   });
 
+  eleventyConfig.addFilter("quizzesFor", function (quizzes, chapterSlug, sectionId) {
+    return quizzes.filter((q) => q.chapterSlug === chapterSlug && q.sectionId === sectionId);
+  });
+
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
 
   return {
