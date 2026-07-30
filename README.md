@@ -152,3 +152,5 @@ next steps:
 - Sit in on one full sprint cycle and mark every term they now recognize
 - Take the vocabulary into design work: writing acceptance criteria, reading API responses
   when speccing empty states, and knowing which states exist because the system can fail
+
+<!-- pr-preview smoke test, safe to ignore/close -->
